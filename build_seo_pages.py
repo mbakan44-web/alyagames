@@ -497,7 +497,8 @@ def generate_game_page(game, cat_key, sidebar_related, bottom_related):
 
     faq_controls_text = f"{raw_title} oyununu bilgisayarınızda fare ve klavye yön tuşları (WASD / Ok tuşları) ile, telefon ve tablette ise dokunmatik ekran kontrolleriyle oynayabilirsiniz."
     if raw_instructions:
-        faq_controls_text += f" ({re.sub(r'\\s+', ' ', raw_instructions)[:180]})"
+        clean_instr = re.sub(r'\s+', ' ', raw_instructions)[:180]
+        faq_controls_text += f" ({clean_instr})"
 
     schema_faq = {
         "@context": "https://schema.org",
